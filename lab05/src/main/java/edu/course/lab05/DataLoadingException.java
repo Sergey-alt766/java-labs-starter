@@ -1,0 +1,12 @@
+package edu.course.lab05;
+
+public class DataLoadingException extends RuntimeException {
+
+    public DataLoadingException(String message) {
+        this(message, null);
+    }
+
+    public DataLoadingException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}

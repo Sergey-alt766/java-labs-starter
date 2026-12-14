@@ -1,0 +1,3 @@
+id;title;category;estimatedHours;status
+T1;Prepare release;backend;8;READY
+T2;Test bug;frontend;4;IN_PROGRESS
