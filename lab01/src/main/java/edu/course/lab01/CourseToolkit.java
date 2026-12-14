@@ -1,30 +1,25 @@
 package edu.course.lab01;
 
-/**
- * �?��+�?�>�?�?��� �?��'�?�?�< �?�>�? ����?�?�?�� �>���+�?�'�<.
- */
 public final class CourseToolkit {
 
     private CourseToolkit() {
-        // �?�'��>��'���?�?�<�� ��>���?�? �?�� �?�?�>���? �����?���>�?�?�?�?. �?>"
     }
 
-    /**
-     * �'�?���?�?���%����' true, ��?�>�� �ؐ�?�>�? �ؐ�'�?�?��.
-     */
     public static boolean isEven(int number) {
         return number % 2 == 0;
     }
 
-    /**
-     * �'�?���?�?���%����' true, если number — простое число, false в противном случае.
-     * Числа меньше 2 не являются простыми.
-     */
     public static boolean isPrime(int number) {
         if (number < 2) {
             return false;
         }
-        for (int i = 2; i * i <= number; i++) {
+        if (number == 2) {
+            return true;
+        }
+        if (number % 2 == 0) {
+            return false;
+        }
+        for (int i = 3; i * i <= number; i += 2) {
             if (number % i == 0) {
                 return false;
             }
@@ -32,44 +27,61 @@ public final class CourseToolkit {
         return true;
     }
 
-    /**
-     * �'�?���?�?���%����' true, если text — палиндром (читается одинаково с обеих сторон),
-     * false в противном случае. null считается ошибкой.
-     */
     public static boolean isPalindrome(String text) {
         if (text == null) {
-            throw new IllegalArgumentException("Text cannot be null");
+            throw new IllegalArgumentException("Текст не должен быть null");
         }
-        if (text.isEmpty()) {
-            return false;
-        }
-        int left = 0;
-        int right = text.length() - 1;
-        while (left < right) {
-            if (text.charAt(left) != text.charAt(right)) {
-                return false;
-            }
-            left++;
-            right--;
-        }
-        return true;
+        String reversed = new StringBuilder(text).reverse().toString();
+        return text.equals(reversed);
     }
 
-    /**
-     * �?��?��?�>�?�%����' среднее арифметическое значение элементов массива values.
-     * null считается ошибкой.
-     */
     public static double average(int[] values) {
-        if (values == null) {
-            throw new IllegalArgumentException("Values array cannot be null");
+        if (values == null || values.length == 0) {
+            throw new IllegalArgumentException("Массив не должен быть null или пустым");
         }
-        if (values.length == 0) {
-            return 0.0;
-        }
-        int sum = 0;
-        for (int value : values) {
-            sum += value;
+        long sum = 0;
+        for (int v : values) {
+            sum += v;
         }
         return (double) sum / values.length;
+    }
+
+    public static int min(int[] values) {
+        if (values == null || values.length == 0) {
+            throw new IllegalArgumentException("Массив не должен быть null или пустым");
+        }
+        int min = values[0];
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] < min) {
+                min = values[i];
+            }
+        }
+        return min;
+    }
+
+    public static int max(int[] values) {
+        if (values == null || values.length == 0) {
+            throw new IllegalArgumentException("Массив не должен быть null или пустым");
+        }
+        int max = values[0];
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] > max) {
+                max = values[i];
+            }
+        }
+        return max;
+    }
+
+    public static boolean isPerfect(int number) {
+        if (number < 2) {
+            throw new IllegalArgumentException("Число должно быть больше 1");
+        }
+        int sum = 0;
+        for (int i = 1; i <= number / 2; i++) {
+            if (number % i == 0) {
+                sum += i;
+            }
+        }
+        return sum == number;
     }
 }
