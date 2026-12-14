@@ -1,53 +1,37 @@
 package edu.course.lab04;
 
-/**
- * Simple ProjectTask class for lab04.
- */
 public class ProjectTask {
-    private String id;
-    private String title;
-    private String status;
-    private int estimatedHours;
 
-    public ProjectTask() {
-    }
+    private final String title;
 
-    public ProjectTask(String id, String title, String status, int estimatedHours) {
-        this.id = id;
+    public ProjectTask(String title) {
+        if (title == null || title.isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be null or empty");
+        }
         this.title = title;
-        this.status = status;
-        this.estimatedHours = estimatedHours;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public String getTitle() {
         return title;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ProjectTask that = (ProjectTask) o;
+        return title.equals(that.title);
     }
 
-    public String getStatus() {
-        return status;
+    @Override
+    public int hashCode() {
+        return title.hashCode();
     }
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public int getEstimatedHours() {
-        return estimatedHours;
-    }
-
-    public void setEstimatedHours(int estimatedHours) {
-        this.estimatedHours = estimatedHours;
+    @Override
+    public String toString() {
+        return "ProjectTask{" +
+                "title='" + title + '\'' +
+                '}';
     }
 }

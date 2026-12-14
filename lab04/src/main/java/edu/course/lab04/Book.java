@@ -1,16 +1,17 @@
 package edu.course.lab04;
 
-/**
- * Book class with proper equals and hashCode implementations.
- */
-public class Book {
-    private String isbn;
-    private String title;
+public final class Book {
 
-    public Book() {
-    }
+    private final String isbn;
+    private final String title;
 
     public Book(String isbn, String title) {
+        if (isbn == null) {
+            throw new NullPointerException("ISBN must not be null");
+        }
+        if (title == null) {
+            throw new NullPointerException("Title must not be null");
+        }
         this.isbn = isbn;
         this.title = title;
     }
@@ -19,16 +20,8 @@ public class Book {
         return isbn;
     }
 
-    public void setIsbn(String isbn) {
-        this.isbn = isbn;
-    }
-
     public String getTitle() {
         return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
     }
 
     @Override
@@ -36,11 +29,16 @@ public class Book {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Book book = (Book) o;
-        return isbn != null ? isbn.equals(book.isbn) : book.isbn == null;
+        return isbn.equals(book.isbn);
     }
 
     @Override
     public int hashCode() {
-        return isbn != null ? isbn.hashCode() : 0;
+        return isbn.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "Book{isbn='" + isbn + "', title='" + title + "'}";
     }
 }

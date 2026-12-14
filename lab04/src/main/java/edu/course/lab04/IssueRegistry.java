@@ -2,33 +2,36 @@ package edu.course.lab04;
 
 import java.util.HashMap;
 
-/**
- * Registry for Issue objects using HashMap with IssueId as key.
- */
 public class IssueRegistry {
-    private final ChainedHashTable<IssueId, ProjectTask> registry;
+
+    private final HashMap<IssueId, ProjectTask> map;
 
     public IssueRegistry() {
-        this.registry = new ChainedHashTable<>();
+        this.map = new HashMap<>();
     }
 
-    public void add(IssueId id, ProjectTask task) {
-        registry.put(id, task);
+    public void addOrReplace(IssueId key, ProjectTask value) {
+        map.put(key, value);
     }
 
-    public ProjectTask get(IssueId id) {
-        return registry.get(id);
+    public ProjectTask get(IssueId key) {
+        return map.get(key);
     }
 
-    public boolean contains(IssueId id) {
-        return registry.get(id) != null;
+    public ProjectTask remove(IssueId key) {
+        return map.remove(key);
     }
 
-    public void remove(IssueId id) {
-        registry.remove(id);
+    public boolean containsKey(IssueId key) {
+        return map.containsKey(key);
     }
 
     public int size() {
-        return registry.size();
+        return map.size();
+    }
+
+    @Override
+    public String toString() {
+        return "IssueRegistry{" + map + '}';
     }
 }

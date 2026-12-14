@@ -1,36 +1,43 @@
 package edu.course.lab04;
 
-/**
- * IssueId class for use as HashMap key.
- */
-public class IssueId {
-    private String id;
+public final class IssueId {
 
-    public IssueId() {
+    private final String code;
+    private final int number;
+
+    public IssueId(String code, int number) {
+        if (code == null) {
+            throw new NullPointerException("Code must not be null");
+        }
+        this.code = code;
+        this.number = number;
     }
 
-    public IssueId(String id) {
-        this.id = id;
+    public String getCode() {
+        return code;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
+    public int getNumber() {
+        return number;
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        IssueId issueId = (IssueId) o;
-        return id != null ? id.equals(issueId.id) : issueId.id == null;
+        IssueId that = (IssueId) o;
+        return number == that.number && code.equals(that.code);
     }
 
     @Override
     public int hashCode() {
-        return id != null ? id.hashCode() : 0;
+        int result = code.hashCode();
+        result = 31 * result + number;
+        return result;
+    }
+
+    @Override
+    public String toString() {
+        return "IssueId{" + code + ":" + number + "}";
     }
 }
