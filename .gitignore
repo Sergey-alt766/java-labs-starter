@@ -21,3 +21,15 @@ Thumbs.db
 # Local environment and secrets
 .env
 *.local
+
+# Local Python environment and sample script
+.venv/
+main.py
+
+# Local report files
+FINAL_SUMMARY_RU.md
+LAB04_FIX_SUMMARY.md
+LAB04_PROJECTTASK_SUMMARY.md
+LAB04_TEST_COUNT_SUMMARY.md
+LAB2_ADDITIONAL_SUMMARY.md
+PLAN_SUMMARY.md
