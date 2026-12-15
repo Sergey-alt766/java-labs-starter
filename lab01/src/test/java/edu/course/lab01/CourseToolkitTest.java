@@ -151,6 +151,26 @@ class CourseToolkitTest {
     }
 
     @Test
+    void throwsIllegalArgumentExceptionForNullArrayInMin() {
+        assertThrows(IllegalArgumentException.class, () -> CourseToolkit.min(null));
+    }
+
+    @Test
+    void throwsIllegalArgumentExceptionForEmptyArrayInMin() {
+        assertThrows(IllegalArgumentException.class, () -> CourseToolkit.min(new int[] {}));
+    }
+
+    @Test
+    void throwsIllegalArgumentExceptionForNullArrayInMax() {
+        assertThrows(IllegalArgumentException.class, () -> CourseToolkit.max(null));
+    }
+
+    @Test
+    void throwsIllegalArgumentExceptionForEmptyArrayInMax() {
+        assertThrows(IllegalArgumentException.class, () -> CourseToolkit.max(new int[] {}));
+    }
+
+    @Test
     void returnsTrueForPerfectNumber() {
         assertTrue(CourseToolkit.isPerfect(6), "6 = 1 + 2 + 3");
         assertTrue(CourseToolkit.isPerfect(28), "28 = 1 + 2 + 4 + 7 + 14");
