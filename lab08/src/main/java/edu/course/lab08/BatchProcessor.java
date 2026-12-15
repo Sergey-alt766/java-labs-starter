@@ -23,6 +23,10 @@ public final class BatchProcessor<T, R> {
             try {
                 R value = function.apply(inputs.get(i));
                 results.add(TaskResult.success(i, value));
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                results.add(TaskResult.failure(i, e));
+                break;
             } catch (Exception e) {
                 results.add(TaskResult.failure(i, e));
             }
